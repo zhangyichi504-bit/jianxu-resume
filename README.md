@@ -1,10 +1,12 @@
 # 简序 · Jianxu Resume
 
+**[在线使用简序 → 打开简历工作台](https://zhangyichi504-bit.github.io/jianxu-resume/)**　无需下载、安装或登录。
+
 一款面向中文简历的浏览器编辑器。左侧写经历，中间看 A4 成稿，右侧直接挑模板、调字体。无需账号、API 密钥或数据库。
 
 ![简序工作台：阿栗的虚构样稿位于中央，两侧分别是文档结构和版式属性](docs/workbench.png)
 
-## 开始使用
+## 本地运行（可选）
 
 从 GitHub 的 **Code → Download ZIP** 下载并完整解压。仓库本身就是静态网站，不需要编译。可把整个目录放在支持 HTTPS 的静态网站服务上，入口是 `index.html`。
 
