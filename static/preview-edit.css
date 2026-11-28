@@ -1,0 +1,22 @@
+.resume-page .education-courses{margin:3px 0 0;line-height:inherit;overflow-wrap:anywhere;font-weight:400}
+.resume-page .education-courses .course-label{color:#52616c}
+.resume-page .single-header{align-content:start;row-gap:12px!important}
+.resume-page .single-contact{display:block;line-height:1.6}
+.contact-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:5px 16px;margin:0 0 4px}
+.contact-row:last-child{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:0}
+.contact-item{min-width:0;display:flex;align-items:baseline;overflow-wrap:anywhere}
+.contact-label{color:#52616c;white-space:nowrap;flex:none}
+.contact-item [data-edit-path]{min-width:0;overflow-wrap:anywhere}
+.personal-details>.contact-item{display:grid;grid-template-columns:5em minmax(0,1fr);font-size:var(--contact-size);line-height:1.6;margin:3px 0}
+.resume-page [data-edit-path]{cursor:text;outline:none;border-radius:2px;white-space:pre-wrap}
+.resume-page [data-edit-path]:hover{outline:1px dashed #82a6bb;outline-offset:2px}
+.resume-page [data-edit-path]:focus{outline:2px solid #2876a1;outline-offset:2px;background:#f0f8fc}
+.preview-edit-hint{font-size:12px;color:#526b7c;white-space:nowrap}.canvas-toolbar{flex-wrap:wrap}
+.resume-page.template-modern{padding:var(--resume-margin);grid-template-columns:var(--side-width) minmax(0,1fr);align-items:stretch;align-content:start}
+.resume-page.template-modern .resume-side{padding:8px 10px;min-width:0}
+.resume-page.template-modern .resume-main{padding:8px 8px 8px 16px;min-width:0}
+.resume-page.template-modern .resume-photo,.resume-page.template-modern .resume-photo-placeholder{max-width:100%;margin-bottom:7px}
+.resume-page.template-modern .side-block{margin-bottom:10px}
+.resume-page.template-modern .side-block h3{margin-bottom:4px;font-size:var(--section-title-size);padding-bottom:3px}
+.resume-page.template-modern .modern-header{padding-bottom:4px;margin-bottom:10px}
+@media print{.resume-page [data-edit-path]{outline:none!important;background:transparent!important}.resume-page.template-modern{height:297mm!important;min-height:297mm!important}}

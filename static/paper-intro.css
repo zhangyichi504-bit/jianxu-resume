@@ -1,0 +1,18 @@
+@media screen {
+  .canvas-toolbar>.paper-intro-tools[hidden]{display:none!important}
+  .viewing-sample #resumeStack {position:relative}
+  .paper-intro:not([hidden]) {position:absolute;inset:0;z-index:2;background:white;overflow:hidden;cursor:text}
+  .paper-intro img {display:block;width:100%;height:auto}
+  .paper-intro-tools:not([hidden]) {display:flex;gap:8px;align-items:center;color:#41584e;font-size:12px}
+  .viewing-sample .preview-edit-hint {display:none}
+  .paper-intro-tools button {background:#284e40;color:white;border-color:#284e40}
+  @media (prefers-reduced-motion:no-preference) {
+    .paper-intro:not([hidden]) img {animation:ink-on-paper 1s cubic-bezier(.18,.7,.25,1) both}
+    @keyframes ink-on-paper {
+      from {clip-path:inset(0 0 84%);opacity:.35;transform:translateY(5px)}
+      40% {opacity:1}
+      to {clip-path:inset(0);opacity:1;transform:none}
+    }
+  }
+}
+@media print {.paper-intro,.paper-intro-tools {display:none!important} #resumePage:has(+.paper-intro:last-child){break-after:auto}}

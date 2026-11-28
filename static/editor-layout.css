@@ -1,0 +1,85 @@
+/* Editor chrome only: no resume typography or export geometry changes. */
+@media screen {
+  #appShell .workspace {grid-template-columns:var(--editor-left,280px) var(--editor-left-grip,8px) minmax(0,1fr) var(--editor-right-grip,8px) var(--editor-right,300px)!important;height:var(--editor-height,calc(100dvh - 62px));min-height:0}
+  #appShell .left-panel {grid-column:1;min-width:0;min-height:0}
+  #appShell .canvas-area {grid-column:3;min-height:0;min-width:0}
+  #appShell .right-panel {grid-column:5;min-width:0;min-height:0}
+  .editor-divider {grid-row:1;position:relative;cursor:col-resize;touch-action:none;background:#edf2f5;outline:none;z-index:26}
+  .editor-divider::after {content:'';position:absolute;top:45%;left:2px;width:4px;height:40px;background:#a5b7c4;border-radius:4px}
+  .editor-divider:hover,.editor-divider:focus-visible,.editor-divider.dragging {background:#b9d6e5}
+  .editor-divider:focus-visible {box-shadow:inset 0 0 0 2px #195573}
+  .editor-divider[data-side=left] {grid-column:2}
+  .editor-divider[data-side=right] {grid-column:4}
+  #appShell.left-collapsed .editor-divider[data-side=left],#appShell.right-collapsed .editor-divider[data-side=right] {visibility:hidden;pointer-events:none}
+  body.editor-resizing,body.editor-resizing * {cursor:col-resize!important;user-select:none!important}
+  #appShell .right-tabs {position:sticky;top:0;background:white;z-index:3;display:flex;flex-wrap:wrap}
+  #appShell .right-tabs button {flex:1;white-space:nowrap}
+  #appShell [data-right-tab=autofill] {display:none!important}
+  #appShell .panel-head {position:sticky;top:-18px;background:white;z-index:2;padding-top:8px}
+  #appShell .left-panel {container-type:inline-size}
+  #appShell .canvas-toolbar {height:auto;flex-shrink:0;padding-block:8px;gap:8px}
+  #appShell .canvas-toolbar>div {flex-wrap:wrap}
+  #appShell .paper-wrap {min-height:0;scrollbar-gutter:stable}
+  #appShell .field textarea {min-height:130px}
+  #appShell .field input,#appShell .field textarea,#appShell .field select {min-width:0}
+  .editor-layout-note {font-size:11px;color:#607483;margin:0 0 10px;padding:8px;background:#f0f5f8;border-radius:6px}
+}
+@container (max-width:280px) {.field-grid {grid-template-columns:1fr!important}}
+@media screen and (max-width:900px) {
+  #appShell .workspace {grid-template-columns:minmax(0,1fr)!important}
+  #appShell .canvas-area {grid-column:1}
+  #appShell .editor-divider {display:none}
+  #appShell .left-panel,#appShell .right-panel {position:fixed;top:var(--editor-panel-top,190px);bottom:0;z-index:25;width:min(360px,88vw);box-shadow:0 8px 35px #142d4726;background:white}
+  .editor-layout-note {display:none}
+  #appShell .left-panel {left:0}#appShell .right-panel {right:0}
+}
+@media print {.editor-divider,.editor-layout-note {display:none!important}}
+@media screen {
+  .font-primary select {display:block;width:100%;margin:6px 0 10px;padding:7px}
+  .font-primary .font-preview {font-size:18px;padding:14px 8px;background:#eff3f1;color:#24423a}
+  .font-primary small {display:block;line-height:1.6;color:#597068;margin-top:8px}
+  .typography-section summary {cursor:pointer;font-weight:600;padding:5px 0}
+}
+
+@media screen {
+  #appShell .left-panel,#appShell .right-panel {
+    display:flex;flex-direction:column;overflow:hidden;padding:0;background:#f5f6f5;
+    --dock-edge:#cbd2d3;--dock-ink:#263a40;--dock-focus:#215e61;
+  }
+  #appShell .dock-title {position:static;flex:none;display:flex;align-items:center;justify-content:space-between;
+    margin:0;padding:10px 14px;background:#28373d;color:#f5f7f6;border-bottom:1px solid #192c31}
+  #appShell .dock-title h2 {font-size:15px;color:inherit;margin:2px 0 0;letter-spacing:.1em}
+  #appShell .dock-title .eyebrow {font:9px/1.1 Consolas,monospace;letter-spacing:.15em;color:#acc4c3}
+  #appShell .dock-title .icon-button {border:1px solid #65767d;color:white;background:#35464d;border-radius:3px}
+  #appShell .outline-switch {display:flex;justify-content:space-between;align-items:center;flex:none;padding:6px 14px;
+    border:0;border-bottom:1px solid var(--dock-edge);background:#e7ebea;font-size:12px;color:var(--dock-ink);text-align:left}
+  #appShell .outline-switch[aria-expanded=false] span {transform:rotate(-90deg)}
+  #appShell #sectionList {display:block;flex:none;padding:4px 0;margin:0;overflow:auto;max-height:min(29vh,255px);background:#f1f3f2}
+  #appShell #sectionList[hidden],#appShell #propertyModes[hidden],#appShell #rightContent>section[hidden]{display:none!important}
+  #appShell .section-row {border-radius:0;border:0;border-left:3px solid transparent;gap:6px;padding:5px 8px;min-height:30px;grid-template-columns:22px minmax(0,1fr) auto}
+  #appShell .section-row .drag {font:11px Consolas,monospace;color:#617477}
+  #appShell .section-row b {font-size:12px;font-weight:550}
+  #appShell .section-row small {display:none}
+  #appShell .section-row.active {background:#d9e9e7;border-left-color:var(--dock-focus)}
+  #appShell .section-actions button {min-width:21px;min-height:22px;color:#43585c;border-radius:2px}
+  #appShell .section-actions button:disabled {opacity:.35}
+  #appShell .section-actions button:hover {background:white}
+  #appShell #editorPane,#appShell #rightContent {flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#acb8ba transparent}
+  #appShell #editorPane {border-top:2px solid #afbbbd;margin:0;padding:0 12px 30px;background:#fafbf9}
+  #appShell .editor-header {margin:0 -12px 12px;padding:10px 12px;border-bottom:1px solid var(--dock-edge);background:#e9edeb}
+  #appShell .editor-header h3 {margin:0;font-size:14px}
+  #appShell .editor-header p {margin:3px 0 0;color:#526568}
+  #appShell .editor-header button:empty {display:none}
+  #appShell .field input,#appShell .field textarea,#appShell .field select {border-radius:3px;border-color:#c0cacc;background:white}
+  #appShell .field {color:#43565a;font-size:12px}
+  #appShell .right-tabs {position:static;flex:none}
+  #appShell .right-tabs button {padding:8px 4px}
+  #appShell #propertyModes {display:flex;gap:2px;flex:none;padding:7px 10px;border-bottom:1px solid var(--dock-edge);background:#e7ebea}
+  #appShell #propertyModes button {flex:1;padding:5px;border:1px solid transparent;border-radius:3px;background:transparent;color:#42575c;font-size:12px}
+  #appShell #propertyModes button[aria-pressed=true] {background:#fff;color:#164e50;border-color:#b6c4c4;font-weight:bold}
+  #appShell #rightContent {background:#fafbf9}
+  #appShell .settings-section {padding:12px;border-bottom:1px solid var(--dock-edge)}
+  #appShell .settings-title,#appShell .settings-section>h3 {color:var(--dock-ink)}
+  #appShell .editor-divider {background:#d4dad9}
+  #appShell .editor-divider::after {border-radius:1px;background:#819193}
+}

@@ -1,0 +1,11 @@
+# Only the public website belongs in this repository.
+data/
+logs/
+node_modules/
+.env*
+*.json
+*.docx
+*.pdf
+*.zip
+*.log
+.DS_Store

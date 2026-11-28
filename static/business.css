@@ -1,0 +1,168 @@
+/* ============================================================
+   简序 Resume Studio · 商务视觉层
+   只作用于工作台界面（screen），不触碰简历正文与打印输出。
+   主题色通过 --brand 一处驱动：选色时由脚本写入根变量。
+   ============================================================ */
+@media screen {
+  :root {
+    --app-bg: #e9edf1;
+    --panel: #ffffff;
+    --line: #dce2e8;
+    --ink: #16222f;
+    --muted: #66727f;
+    --brand: #1f3d5c;
+    --brand-soft: color-mix(in srgb, var(--brand) 9%, white);
+    --ok: #2f7d55;
+    --danger: #b0483f;
+    --shadow: 0 8px 28px rgba(18, 34, 50, .12);
+  }
+
+  body { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+  button:focus-visible, input:focus-visible, select:focus-visible,
+  textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+  /* ---------- 顶栏：深藏青，专业 SaaS 质感 ---------- */
+  .topbar {
+    background: #142a40;
+    border-bottom: 1px solid #0c1c2c;
+    box-shadow: 0 2px 14px rgba(10, 24, 38, .22);
+  }
+  .topbar .brand-mark {
+    border-radius: 4px; background: var(--brand);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14);
+    font-size: 17px; letter-spacing: 0;
+  }
+  .topbar .brand strong { color: #f4f8fb; font-size: 17px; letter-spacing: .14em; }
+  .topbar .brand small { color: #8ca3b8; letter-spacing: .18em; }
+  .topbar .variant-label { color: #9db1c4; font-size: 11px; letter-spacing: .08em; }
+  .topbar .variant-trigger {
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .16);
+    color: #eef4f9; border-radius: 5px;
+  }
+  .topbar .variant-trigger small { color: #9db1c4; }
+  .topbar .variant-trigger i { color: #9db1c4; }
+  .topbar .mini-button {
+    background: transparent; border: 1px solid rgba(255, 255, 255, .18);
+    color: #dce8f1; border-radius: 5px;
+  }
+  .topbar .mini-button:hover { background: rgba(255, 255, 255, .1); }
+  .topbar .save-status { color: #a8bccd; }
+  .topbar .button.subtle {
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .18);
+    color: #e2ebf2; border-radius: 5px;
+  }
+  .topbar .button.subtle:hover { background: rgba(255, 255, 255, .14); }
+  .topbar .button.primary {
+    background: var(--brand); border-color: var(--brand);
+    border-radius: 5px; font-weight: 600; letter-spacing: .02em;
+  }
+  .topbar .button.primary:hover { filter: brightness(1.14); }
+  .export-menu { box-shadow: var(--shadow); }
+
+  /* ---------- 左右侧栏 ---------- */
+  .left-panel, .right-panel { background: var(--panel); border-color: var(--line); }
+  .panel-head h2, .editor-header h3 { letter-spacing: .04em; }
+  .eyebrow { color: var(--brand); letter-spacing: .18em; font-weight: 700; }
+  .section-row.active, .section-row:hover { background: var(--brand-soft); }
+  .section-row.active { border-left: 2px solid var(--brand); }
+  /* 原项目有意隐藏「网站填表」标签，这里只做视觉微调，不改动标签结构 */
+  #appShell .right-tabs { background: #f7f9fb; border-bottom: 1px solid var(--line); }
+  #appShell .right-tabs button {
+    letter-spacing: .02em; color: var(--muted); font-size: 11px; padding: 14px 2px;
+  }
+  .right-tabs button.active {
+    color: var(--brand); font-weight: 700;
+    box-shadow: inset 0 -2px 0 var(--brand);
+  }
+  .settings-section { border-bottom: 1px solid var(--line); }
+  .settings-section h3, .settings-title b { letter-spacing: .03em; }
+  .settings-title span { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .layout-hint, .source-summary, .ai-hero {
+    background: #f6f8fa; border-color: var(--line);
+  }
+
+  /* ---------- 画布工具栏 ---------- */
+  .canvas-area { background: var(--app-bg); }
+  .canvas-toolbar { background: #f4f7f9; border-bottom: 1px solid var(--line); }
+  .toolbar-button { border-radius: 4px; }
+  .toolbar-button.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .page-status .status-dot { background: var(--ok); }
+  .resume-page { box-shadow: 0 12px 38px rgba(18, 34, 50, .18); }
+
+  /* ---------- 模板宫格：分组 + 主题色选中态 ---------- */
+  .template-group + .template-group { margin-top: 14px; }
+  .template-group-label {
+    display: flex; align-items: baseline; gap: 8px;
+    font-size: 10.5px; letter-spacing: .06em; color: var(--muted);
+    border-bottom: 1px solid var(--line); padding: 0 0 6px; margin-bottom: 9px;
+  }
+  .template-group-label b { font-size: 11.5px; color: var(--ink); letter-spacing: .04em; }
+  .template-group-label span { margin-left: auto; font-size: 10px; }
+  .template-card { border-radius: 5px; border-color: var(--line); }
+  .template-card:hover { border-color: var(--brand); background: var(--brand-soft); }
+  .template-card.active {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 18%, transparent);
+    background: var(--brand-soft);
+  }
+  .template-card.active b { color: var(--brand); }
+  .ats-badge {
+    display: inline-block; margin-left: 4px; padding: 0 4px;
+    border-radius: 3px; font-size: 8px; line-height: 14px; vertical-align: 1px;
+    background: color-mix(in srgb, var(--ok) 12%, white); color: var(--ok);
+  }
+
+  /* ---------- 主题配色面板 ---------- */
+  .theme-panel { border-bottom: 1px solid var(--line); }
+  .theme-current {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; margin-bottom: 12px;
+    background: var(--brand-soft); border: 1px solid color-mix(in srgb, var(--brand) 22%, white);
+    border-radius: 5px;
+  }
+  .theme-current .theme-swatch {
+    width: 34px; height: 34px; border-radius: 4px; flex: none;
+    background: var(--brand); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08);
+  }
+  .theme-current .theme-meta { min-width: 0; flex: 1; }
+  .theme-current .theme-meta b { display: block; font-size: 12.5px; color: var(--ink); }
+  .theme-current .theme-meta small { display: block; font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .theme-reset {
+    border: 1px solid var(--line); background: #fff; color: var(--muted);
+    border-radius: 4px; padding: 5px 9px; font-size: 10.5px; white-space: nowrap;
+  }
+  .theme-reset:hover { border-color: var(--brand); color: var(--brand); }
+  .palette { border-radius: 5px; border-color: var(--line); }
+  .palette:hover { border-color: var(--brand); }
+  .palette.active {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 18%, transparent);
+    background: var(--brand-soft);
+  }
+  .palette i { border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
+  .theme-custom {
+    display: flex; align-items: center; gap: 9px; margin-top: 11px;
+    padding: 9px 11px; border: 1px dashed var(--line); border-radius: 5px;
+    font-size: 11px; color: var(--muted);
+  }
+  .theme-custom input[type="color"] {
+    width: 42px; height: 30px; padding: 2px; border: 1px solid var(--line);
+    border-radius: 4px; background: #fff; cursor: pointer; flex: none;
+  }
+  .theme-custom .theme-custom-label { flex: 1; }
+  .theme-custom code { color: var(--brand); font-variant-numeric: tabular-nums; }
+
+  /* ---------- 控件细节 ---------- */
+  .button, .mini-button, .copy-profile { border-radius: 5px; }
+  .button.primary { background: var(--brand); border-color: var(--brand); }
+  .setting-row input { accent-color: var(--brand); }
+  .setting-value input { border-color: var(--line); }
+  .switch.on { background: var(--brand); }
+  .field input:focus, .field textarea:focus, select:focus {
+    border-color: var(--brand);
+  }
+  .modal-card { border-radius: 7px; box-shadow: var(--shadow); }
+  .toast { border-radius: 5px; }
+}

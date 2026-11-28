@@ -1,0 +1,15 @@
+/* Editor-only controls; resume geometry and template artwork stay unchanged. */
+@media screen {
+  #appShell .right-tabs {display:flex}
+  #appShell .right-tabs button {flex:1}
+  .local-template-tools label {display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+  .local-template-tools input {box-sizing:border-box;width:100%;border:1px solid #cad5df;border-radius:8px;background:white;padding:10px 12px;font:inherit;color:#24374a}
+  .local-template-tools input:focus-visible {outline:2px solid var(--brand);outline-offset:2px}
+  .local-template-tools p {font-size:12px;color:#657888;margin:7px 0 0}
+  .template-group[hidden],.template-card[hidden] {display:none!important}
+  .entry-tools {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+  .entry-tools small {font-size:12px;color:#687c8c}
+  .editor-card-head {flex-wrap:wrap;gap:8px}
+  .item-buttons {display:flex;flex-wrap:wrap;gap:4px}
+  .item-buttons button {min-height:30px}
+}

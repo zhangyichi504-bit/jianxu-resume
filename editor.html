@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#142a40" />
+    <meta name="description" content="离线编辑、31 套模板、Word 与 PDF 导出，资料保存在本机" />
+    <title>简序 · 本地简历工作台</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./static/styles.css?v=2.3.0" />
+    <link rel="stylesheet" href="./static/service.css?v=2.3.0" />
+    <link rel="stylesheet" href="./static/workbench.css?v=2.3.0" />
+    <link rel="stylesheet" href="./static/preview-edit.css?v=2.5.2-local-courses" />
+    <link rel="stylesheet" href="./static/editor-layout.css?v=2.4.1" />
+    <link rel="stylesheet" href="./static/templates-v2.css?v=scope2" />
+    <link rel="stylesheet" href="./static/business.css?v=2.6.0" />
+    <link rel="stylesheet" href="./static/template-thumbs.css?v=2.6.1" />
+  <link rel="stylesheet" href="./static/local-tools.css?v=2.7.0" />
+  <link rel="stylesheet" href="./static/content-layouts.css?v=1" />
+    <link rel="stylesheet" href="./static/guide.css" />
+  <link rel="stylesheet" href="./static/paper-intro.css"></head>
+  <body>
+    <div class="app-shell" id="appShell">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">简</span><span><strong>简序</strong><small>浏览器版</small></span></div>
+        <div class="variant-bar">
+          <span class="variant-label">简历版本</span>
+          <div class="variant-picker" id="variantPicker">
+            <button class="variant-trigger" id="variantTrigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span><small>当前版本</small><b id="variantTriggerLabel">主简历</b></span><i>⌄</i>
+            </button>
+            <div class="variant-menu" id="variantMenu" role="listbox" aria-label="选择简历版本" hidden></div>
+          </div>
+          <select id="variantSelect" aria-label="选择简历版本" hidden></select>
+          <button class="mini-button" id="newVariantBtn" title="复制当前内容，新建岗位版本">＋ 新建岗位版</button>
+          <span class="save-status" id="saveStatus"><i></i>已在本机保存</span>
+        </div>
+        <div class="top-actions">
+          <button class="button subtle" id="guideBtn">使用指南</button>
+          <button class="button subtle" id="libraryBtn">简历档案</button>
+          <button class="button subtle" id="undoBtn" title="撤销上一步">撤销</button>
+          <button class="button subtle" id="saveBtn">保存</button>
+          <div class="export-menu-wrap">
+            <button class="button primary" id="exportBtn">导出 <span>⌄</span></button>
+            <div class="export-menu" id="exportMenu" hidden>
+              <button data-export="print"><b>PDF</b><span>按当前版式打印或保存</span></button>
+              <button data-export="docx"><b>Word</b><span>可编辑单栏文稿，版式以 PDF 为准</span></button>
+              <button data-export="txt"><b>纯文本</b><span>方便复制到邮件或其他编辑器</span></button>
+              <button data-export="json"><b>备份数据</b><span>用于迁移和恢复</span></button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="left-panel panel-scroll">
+          <div class="panel-head dock-title"><div><span class="eyebrow">01 / STRUCTURE</span><h2>文档结构</h2></div><button class="icon-button" id="addSectionBtn" title="添加模块" aria-label="添加简历模块">＋</button></div>
+          <button class="outline-switch" id="outlineSwitch" aria-expanded="true" aria-controls="sectionList">栏目目录 <span aria-hidden="true">▾</span></button>
+          <nav class="section-list" id="sectionList" aria-label="简历模块"></nav>
+          <div class="editor-pane" id="editorPane"></div>
+        </aside>
+
+        <section class="canvas-area">
+          <div class="canvas-toolbar">
+            <div><button class="toolbar-button" id="toggleLeftBtn" title="隐藏或显示内容栏">内容栏</button><button class="toolbar-button active" id="fitBtn">适合窗口</button><button class="toolbar-button" id="actualBtn">100%</button></div>
+            <div class="page-status" id="pageStatus"><span class="status-dot"></span><span>正在检查页数</span></div>
+            <div class="zoom-control"><button class="toolbar-button" id="zoomOutBtn">−</button><span id="zoomLabel">86%</span><button class="toolbar-button" id="zoomInBtn">＋</button><button class="toolbar-button" id="toggleRightBtn" title="隐藏或显示设置栏">设置栏</button></div>
+          </div>
+          <div class="paper-wrap" id="paperWrap"><div class="resume-stack" id="resumeStack"><article class="resume-page" id="resumePage" aria-label="简历实时预览"></article></div></div>
+        </section>
+
+        <aside class="right-panel panel-scroll">
+          <div class="dock-title inspector-title"><div><span class="eyebrow">02 / INSPECTOR</span><h2>属性检查器</h2></div></div>
+          <div class="right-tabs" role="tablist"><button class="active" data-right-tab="design">版式</button><button data-right-tab="delivery">导出检查</button></div>
+          <nav id="propertyModes" aria-label="版式属性组"><button data-mode="templates">模板</button><button data-mode="type">文字</button><button data-mode="page">页面</button></nav>
+          <div class="right-content" id="rightContent"></div>
+        </aside>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="sectionModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="sectionModalTitle">
+        <div class="modal-head"><div><span class="eyebrow">ADD SECTION</span><h2 id="sectionModalTitle">添加简历模块</h2></div><button class="icon-button" data-close-modal>×</button></div>
+        <div class="modal-options" id="sectionOptions"></div>
+      </div>
+    </div>
+
+    <dialog id="guide" aria-labelledby="guideTitle" aria-describedby="guideText">
+      <div id="guideSpot" aria-hidden="true"></div>
+      <svg id="guideLine" aria-hidden="true"><defs><marker id="arrowHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#12615d"/></marker></defs><line marker-end="url(#arrowHead)"/></svg>
+      <section id="guideCard">
+        <button type="button" class="guide-close" id="guideClose" aria-label="退出教学">×</button>
+        <small id="guideStep"></small><select id="guideChapter" aria-label="跳到教学章节"></select>
+        <div aria-live="polite"><h2 id="guideTitle"></h2><p id="guideText"></p></div>
+        <div class="guide-actions"><button id="guideTry">去这里操作</button><button id="guideBack">上一步</button><button class="button primary" id="guideNext">下一步</button></div>
+      </section>
+    </dialog>
+    <dialog id="sampleDialog" aria-labelledby="sampleTitle"><form method="dialog"><button class="guide-close" aria-label="关闭样张">×</button><h2 id="sampleTitle">模板样张</h2></form><img id="sampleImage" alt="所选模板的虚构示例首页" /></dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modal-backdrop" id="libraryModal" hidden>
+      <div class="modal-card library-card" role="dialog" aria-modal="true" aria-labelledby="libraryTitle">
+        <div class="modal-head"><div><span class="eyebrow">LOCAL WORKSPACE</span><h2 id="libraryTitle">简历档案</h2></div><button class="icon-button" id="closeLibraryBtn" aria-label="关闭档案">×</button></div>
+        <p class="library-note">每个岗位可保留独立版本；重要修改前保存恢复节点。资料保存在此浏览器，清除网站数据会删除草稿，请定期导出备份。</p>
+        <div class="library-actions"><button class="button primary" id="blankResumeBtn">＋ 空白简历</button><button class="button" id="importResumeBtn">导入本工具备份</button></div>
+        <input type="file" id="resumeImportInput" accept=".json,application/json" hidden />
+        <div id="libraryList"></div>
+        <div class="history-heading"><h3>当前档案的恢复节点</h3><button class="mini-button" id="checkpointBtn">＋ 保存节点</button></div>
+        <div id="historyList" aria-live="polite"></div>
+      </div>
+    </div>
+    <script src="./static/resume_quality.js?v=2.5.2-local-courses" defer></script>
+    <script src="./static/docx.js" defer></script><script src="./static/browser-store.js" defer></script><script src="./static/service.js?v=2.7.0" defer></script>
+    <script src="./static/guide.js" defer></script>
+    <script src="./static/app.js?v=2.7-layouts2" defer></script>
+    <script src="./static/preview-edit.js?v=2.5.2-local-courses" defer></script>
+    <script src="./static/editor-layout.js?v=2.4.1" defer></script>
+  <script src="./static/local-tools.js?v=2.7.0" defer></script>
+  <script src="./static/paper-intro.js" defer></script></body>
+</html>
